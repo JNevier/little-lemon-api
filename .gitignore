@@ -1,5 +1,14 @@
+# Virtual environment: installed libraries, rebuilt from requirements.txt
 .venv/
+
+# Python cache: created automatically when your code runs
 __pycache__/
-.DS_Store
+
+# Secrets: passwords and keys
 .env
+
+# Local database
 db.sqlite3
+
+# macOS system files
+.DS_Store
