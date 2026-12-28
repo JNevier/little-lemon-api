@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -76,8 +77,16 @@ WSGI_APPLICATION = 'littlelemon.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        # Which kind of database Django talks to (it uses mysqlclient).
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'LittleLemon',
+        # Read the login from environment variables, so it never goes into Git.
+        # The second value is the fallback, used when the variable isn't set.
+        'USER': os.environ.get('DB_USER', 'root'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
+        # 127.0.0.1 is this computer; 3306 is MySQL's default port.
+        'HOST': '127.0.0.1',
+        'PORT': '3306',
     }
 }
 
