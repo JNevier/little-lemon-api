@@ -17,3 +17,9 @@ class MenuItemsView(generics.ListCreateAPIView):
     # GET returns every item; POST adds a new one.
     queryset = Menu.objects.all()
     serializer_class = MenuSerializer
+
+
+class SingleMenuItemView(generics.RetrieveUpdateDestroyAPIView):
+    # GET reads one item, PUT and PATCH change it, DELETE removes it.
+    queryset = Menu.objects.all()
+    serializer_class = MenuSerializer
