@@ -1,0 +1,22 @@
+info:
+  name: Menu update
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: http://127.0.0.1:8000/restaurant/menu/1/
+  body:
+    type: json
+    data: |-
+      {
+        "inventory": 18
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
