@@ -40,6 +40,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'restaurant',
     'rest_framework',
+    # Creates the database table that stores each user's login token.
+    'rest_framework.authtoken',
+    'djoser',
 ]
 
 MIDDLEWARE = [
@@ -135,3 +138,18 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+REST_FRAMEWORK = {
+    # The ways the API can find out who is making a request.
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        # For API clients such as Bruno: reads the token from the request header.
+        'rest_framework.authentication.TokenAuthentication',
+        # For the browser: uses the admin site's login.
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+}
+
+DJOSER = {
+    # Use the username in user URLs, such as /auth/users/maria/, instead of the id.
+    'USER_ID_FIELD': 'username',
+}
