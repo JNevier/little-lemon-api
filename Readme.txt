@@ -59,6 +59,7 @@ Bookings (token needed)
 Users
    /auth/users/                       POST (register), GET (token needed)
    /auth/token/login/                 POST
+   /api-token-auth/                   POST (also returns your token, as "token")
    /auth/token/logout/                POST (token needed)
 
 I left the menu API open on purpose, so you can test it without logging in.
