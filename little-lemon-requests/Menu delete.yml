@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: http://127.0.0.1:8000/restaurant/menu/8/
+  url: http://127.0.0.1:8000/restaurant/menu/1/
   auth: inherit
 
 settings:
