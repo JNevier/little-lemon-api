@@ -2,6 +2,7 @@ from datetime import date
 
 from django.shortcuts import render
 from rest_framework import generics, viewsets
+from rest_framework.permissions import IsAuthenticated
 
 from .models import Booking, Menu
 from .serializers import BookingSerializer, MenuSerializer
@@ -29,3 +30,5 @@ class BookingViewSet(viewsets.ModelViewSet):
     # One class for everything: list, add, read, change and delete.
     queryset = Booking.objects.all()
     serializer_class = BookingSerializer
+    # Only logged-in users can use this API. Everyone else gets 401 Unauthorized.
+    permission_classes = [IsAuthenticated]
