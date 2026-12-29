@@ -1,0 +1,27 @@
+info:
+  name: Booking add
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/restaurant/booking/tables/
+  headers:
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Maria",
+        "no_of_guests": 4,
+        "booking_date": "2027-01-15T19:00:00Z"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

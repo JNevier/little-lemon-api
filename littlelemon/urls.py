@@ -19,6 +19,10 @@ from django.urls import include, path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # Registration and user details: /auth/users/
+    path('auth/', include('djoser.urls')),
+    # Login and logout: /auth/token/login/ and /auth/token/logout/
+    path('auth/', include('djoser.urls.authtoken')),
     # Send all other addresses to the restaurant app's own URL list.
     path('', include('restaurant.urls')),
 ]
